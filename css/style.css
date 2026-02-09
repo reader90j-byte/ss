@@ -1,0 +1,439 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+/* الستارة */
+#loader{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: transform 1s cubic-bezier(0.77,0,0.175,1);
+}
+#text-contaner{
+    overflow: hidden;
+    height: 60px;
+}
+#text-squence{
+    color: white;
+    font-size: 2.5rem;
+    margin: 0;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all 0.6s ease-out;
+}
+#text-squence.show{
+    transform: translateY(0);
+    opacity: 1;
+}
+#main-content{
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s ease-in-out;
+    text-align: center;
+}
+#main-content.visible{
+    opacity: 1;
+    transform: scale(1);
+}
+/* الستارة */
+
+.header{
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+.container{
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo{
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+.nav{
+    display: flex;
+    gap: 25px;
+}
+.nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.icon{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.icon i{
+    cursor: pointer;
+}
+.burger{
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.burger span{
+    width: 22px;
+    height: 2px;
+    background-color: #000;
+}
+@media (max-width:768px) {
+    .nav{
+        position: absolute;
+        top: 65PX;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: all 0.4s ease;
+    }
+    .nav.active{
+        max-height: 300px;
+        opacity: 1;
+    }
+    .burger{
+        display: flex;
+    }
+}
+.header{
+    /* position: sticky; */
+    top: 0;
+    z-index: 1000;
+}
+.burger span{
+    transition: 0.3s;
+}
+.burger.active span:nth-child(1){
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.active span:nth-child(2){
+    opacity: 0;
+}
+.burger.active span:nth-child(3){
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+.hero{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    text-align: center;
+    overflow: hidden;
+}
+.hero-content{
+    order: 1;
+}
+.hero-content p {
+    color: #777;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.hero-content h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin: 10px;
+    color: #111;
+}
+.hero-content a {
+    display: inline-block;
+    width: 100%;
+    max-width: 260px;
+    padding: 14px 0;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.hero-imag{
+    order: 2;
+    width: 100%;
+    margin-top: 30px;
+}
+.hero-imag img{
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    display: block;
+}
+.hero-imag .img-1{
+    display: none;
+}
+@media (min-width:900px) {
+    .hero{
+         flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 37px 30px;
+    }
+    .hero-content{
+        max-width: 500px;
+    }
+    .hero-content h1{
+        font-size: 48px;
+    }
+    .hero-content a {
+        width: auto;
+        padding: 12px 28px;
+    }
+    .hero-imag{
+        width: 45%;
+        margin-top: 0;
+    }
+    .hero-imag .img-1{
+        display: block;
+            transform: translate(-600px, -380px) scale(1.9);
+    z-index: -1;
+    position: absolute;
+    opacity: 0.1;
+    }
+    .nav a:hover{
+    transform: translateY(-10px);
+}
+.hero-content a:hover{
+    background-color: #505050;
+}
+}
+.hero-content a:hover{
+    background-color: #505050;
+}
+.product-card{
+    width: 260px;
+    background-color: #fff;
+    transition: 0.4s;
+    flex-direction: row;
+}
+.product-image{
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.product-info{
+    padding: 10px 8px;
+    background-color: white;
+    width: fit-content;
+    position: absolute;
+    transform: translate(0px,-54px);
+}
+.product-info h3{
+    font-size: 14px;
+    font-weight: normal;
+    margin: 0;
+    color: #000;
+}
+.product-info .price{
+    font-size: 13px;
+    color: #777;
+}
+@media (max-width:767px) {
+    .card{
+        flex-direction: column;
+    }
+}
+.product-card:hover{
+    transform: scale(1.1);
+}
+.product-image img:hover{
+        filter: blur(8px);
+}
+.product-card:hover .product-info{
+    display: none;
+}
+.product-card .o{
+    position: absolute;
+    transform: translate(91px, -151px);
+    color: rgb(0, 0, 0);
+    font-weight: normal;
+    z-index: -1;
+}
+.product-card:hover .o {
+    z-index: 1;
+}
+.product-Card1{
+    width: 260px;
+    background-color: #fff;
+}
+.product-image1{
+    width: 100%;
+    height: 300px;
+    background-color: #eaeaea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-image1 img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.product-info1{
+    padding: 10px 0;
+    width: fit-content;
+}
+.product-info1 h3{
+    font-size: 24px;
+    font-weight: normal;
+    margin: 10px 0 ;
+    color: #333;
+    width: object-fit;
+}
+.product-info1 .produvt-price1{
+    font-size: 13px;
+    color: #777;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: rgb(1, 112, 1);
+    margin-bottom: 15px;
+}
+.product-Card1{
+    width: 250px;
+    overflow: hidden;
+    /* box-shadow: 0 4px 10px rgb(0 0 0 / 16%); */
+    background-color: #fff;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.product-Card1:hover{
+    transform: translateY(-5px);
+}
+.product-image1{
+    width: 100%;
+    height: 278px;
+    object-fit: cover;
+}
+.product-info1{
+    padding: 30px;
+}
+.stars{
+    color: #ffcc00;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+.stars .empty{
+    color: #ccc;
+}
+.add-btn{
+    background-color: #111;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+@media (max-width:767px) {
+    .boss {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+}
+
+.icon-container{
+    text-align: center;
+    padding: 60px 0;
+    background-color: #333;
+    display: flex;
+    flex-direction: row;
+    gap: 260px;
+}
+.icon{
+    flex-direction: column;
+    padding: 0 10px;
+}
+.icon-container i{
+    font-size: 48px;
+    color:#777;
+}
+.icon-container h2{
+    margin-top: 10px;
+    font-size: 24px;
+    color: #777;
+}
+.icon-container p {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #777;
+}
+@media (max-width:767px) {
+    .icon-container{
+        flex-direction: column;
+        gap: 100px;
+    }
+}
+.footer{
+    background-color: #121212;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 150px;
+}
+.footer-right{
+    text-align: right;
+}
+.footer-center{
+    text-align: center;
+}
+.footer-left{
+    text-align: left;
+}
+.social-icons{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+.social-icons li {
+    margin: 0 10px;
+}
+.social-icons a {
+    color: #fff;
+    font-size: 24px;
+}
+@media (max-width:767px) {
+.footer{
+    flex-direction: column-reverse;
+    gap: 60px;
+    padding: 60px;
+}
+.footer p {
+    display: none;
+}
+}
